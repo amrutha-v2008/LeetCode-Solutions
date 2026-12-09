@@ -1,15 +1,23 @@
+#include <string>
+#include <vector>
+
+using namespace std;
+
 class Solution {
 public:
     bool matchReplacement(string s, string sub, vector<vector<char>>& mappings) {
+        // ASCII table covers uppercase, lowercase, and digits (0-127)
         bool canReplace[128][128] = {false};
         
-        for (const auto& mapping : mappings) {
-            canReplace[mapping[0]][mapping[1]] = true;
+        // Populate valid single-step replacements
+        for (const auto& m : mappings) {
+            canReplace[m[0]][m[1]] = true;
         }
         
         int n = s.length();
         int m = sub.length();
         
+        // Slide sub across every possible starting index in s
         for (int i = 0; i <= n - m; ++i) {
             bool match = true;
             for (int j = 0; j < m; ++j) {
@@ -18,7 +26,9 @@ public:
                     break;
                 }
             }
-            if (match) return true;
+            if (match) {
+                return true;
+            }
         }
         
         return false;
